@@ -155,12 +155,12 @@ export class Sim {
 
   updateDrift(dt) {
     const p = this.player, d = this.drift;
-    if (Math.abs(p.lateral) > 105 && p.speed > 160) {
+    if (Math.abs(p.lateral) > 90 && p.speed > 140) {
       d.time += dt; d.score += Math.abs(p.lateral) * dt * 0.12; d.off = 0;
     } else if (d.time > 0) {
       d.off += dt;
       if (d.off > 0.35) {
-        if (d.time > 0.9) {
+        if (d.time > 0.6) {
           const amount = Math.round(d.score * (1 + this.stars * 0.25));
           this.cash += amount; this.bestDrift = Math.max(this.bestDrift, d.time);
           this.emit('drift', { amount, seconds: +d.time.toFixed(1) });

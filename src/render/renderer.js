@@ -292,7 +292,7 @@ export class Renderer {
     const m = 46;
     if (sx > m && sy > m && sx < this.vw - m && sy < this.vh - m) return;
     const a = Math.atan2(sy - this.vh / 2, sx - this.vw / 2);
-    const ex = clamp(sx, m, this.vw - m), ey = clamp(sy, m + 40, this.vh - m);
+    const ex = clamp(sx, m + 10, this.vw - m - 10), ey = clamp(sy, 150, this.vh - 110);
     ctx.save(); ctx.translate(ex, ey); ctx.rotate(a);
     ctx.fillStyle = j.phase === 'pickup' ? '#40e6ff' : '#ffd640';
     ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, -12); ctx.lineTo(-4, 0); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill();

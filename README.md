@@ -10,6 +10,8 @@ Port Solana, 22:00. You haul strange cargo across a procedurally generated beach
 
 ![HEATWAVE FM gameplay](docs/media/cover.png)
 
+🎬 **Demo video (2:28):** [docs/media/heatwave-fm-demo.mp4](docs/media/heatwave-fm-demo.mp4) — real gameplay recorded in the browser with live AI on, plus a walkthrough of how it's built. 📑 **Pitch deck:** [docs/heatwave-fm-deck.pdf](docs/heatwave-fm-deck.pdf)
+
 ## How to play
 
 | | |

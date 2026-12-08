@@ -198,19 +198,20 @@ Say ONE new on-air line (max 24 words) that reacts to this exact situation. Repl
       pending: !!(this.ai && this.ai.enabled),
     };
     if (!this.ai || !this.ai.enabled) return;
-    const facts = { ...sum, cash: vars.cash, moments: this.history.slice(-8) };
+    const facts = { final_cash: vars.cash, deliveries_completed: sum.jobs, deliveries_failed: sum.failed, times_busted: sum.busts, max_busts: 3,
+      best_drift_seconds: sum.bestDrift, near_misses: sum.nearMisses, city: sum.seed, some_moments: this.history.slice(-8) };
     this.enqueue({
       kind: 'headline', prio: 10, maxTokens: 260, timeoutMs: 40000,
       messages: () => [
         { role: 'system', content: 'You write the front page of The Port Solana Morning Tide, a cheeky tabloid in a fictional neon beach city. No real brands, people or games. PG-13.' },
         { role: 'user', content: `Last night an anonymous getaway courier did this: ${JSON.stringify(facts)}.
-Return ONLY a JSON object: {"headline": max 10 words, punchy, ALL about last night's facts; "subhead": max 20 words; "quote": a max 18-word quote from DJ Rex Static about the courier}.` },
+Use these exact numbers; do not invent other numbers or events. Return ONLY a JSON object: {"headline": max 10 words, punchy, about last night's facts; "subhead": max 20 words; "quote": what DJ Rex Static said about the courier, max 18 words, without quotation marks or attribution}.` },
       ],
       onText: (text) => {
         const o = parseJsonObject(text);
         const h = o && cleanLine(o.headline, 90);
         if (!h || h.includes('{')) { this.headline.pending = false; return; }
-        this.headline = { source: 'live', tier, headline: h, subhead: cleanLine(o.subhead, 160) || this.headline.subhead, quote: cleanLine(o.quote, 160), pending: false };
+        this.headline = { source: 'live', tier, headline: h, subhead: cleanLine(o.subhead, 160) || this.headline.subhead, quote: cleanQuote(o.quote), pending: false };
       },
       onFail: () => { if (this.headline) this.headline.pending = false; },
     });
@@ -222,4 +223,10 @@ Return ONLY a JSON object: {"headline": max 10 words, punchy, ALL about last nig
 export function clockString(minutes) {
   const m = Math.floor(minutes) % (24 * 60);
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+}
+
+function cleanQuote(q) {
+  const s = cleanLine(q, 160);
+  if (!s) return null;
+  return s.replace(/\s*[—–-]+\s*(dj\s+)?rex( static)?[^]*$/i, '').replace(/["“”]/g, '').trim() || null;
 }
