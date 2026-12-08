@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HEATWAVE FM — a neon getaway game narrated by an AI radio DJ</title>
+<meta name="description" content="Haul weird cargo across a procedural neon beach city, shake the cops, and let an AI late-night DJ narrate your night. Free browser game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23170c2e'/><circle cx='32' cy='38' r='16' fill='%23ff3e9a'/><rect x='8' y='40' width='48' height='4' fill='%23170c2e'/><rect x='8' y='48' width='48' height='3' fill='%23170c2e'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="tl">
+    <div id="hud-cash">$0</div>
+    <div id="hud-stars" aria-label="police heat"></div>
+    <div id="bust" class="hidden"><span>BUSTED IN</span><i><b id="bust-bar"></b></i></div>
+  </div>
+  <div class="tc"><div id="hud-clock">22:00</div><div id="hud-busts"></div></div>
+  <div class="tr"><canvas id="minimap" width="200" height="156"></canvas><div id="ai-badge" title="Live AI status"></div></div>
+  <div id="job" class="hidden">
+    <div class="job-head"><span id="job-phase">NEW JOB</span><span id="job-timer"></span></div>
+    <div id="job-client"></div>
+    <div id="job-text"></div>
+    <div id="job-meta"></div>
+  </div>
+  <div id="radio">
+    <div class="radio-head"><span class="dot"></span>HEATWAVE 98.7 FM · REX STATIC <span id="radio-src" class="src"></span></div>
+    <div id="radio-text">…</div>
+  </div>
+  <div id="help-hint">WASD / arrows drive · SPACE drift · P pause · M music · V voice</div>
+</div>
+
+<div id="touch" class="hidden">
+  <div class="lpad"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="rpad"><button data-k="drift">DRIFT</button><button data-k="brake">BRAKE</button><button data-k="gas">GAS</button></div>
+</div>
+
+<section id="title" class="screen">
+  <div class="panel">
+    <div class="logo"><span class="sun"></span><h1>HEATWAVE<em>FM</em></h1></div>
+    <p class="tag">Port Solana, 22:00. You haul strange cargo. The cops chase you. And the late-night DJ is an AI that narrates every move you make.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">Start the night ▶</button>
+      <button id="btn-daily">Daily city</button>
+    </div>
+    <div class="row small">
+      <label>City seed <input id="seed" maxlength="24" spellcheck="false"></label>
+      <button id="btn-random" title="new random city">🎲</button>
+    </div>
+    <div class="row small toggles">
+      <label><input type="checkbox" id="opt-ai" checked> Live AI DJ</label>
+      <label><input type="checkbox" id="opt-voice" checked> DJ voice</label>
+      <label><input type="checkbox" id="opt-music" checked> Music</label>
+    </div>
+    <details class="how">
+      <summary>How to play</summary>
+      <ul>
+        <li><b>Drive</b> WASD or arrow keys (gamepad and touch work too). <b>Space</b> = handbrake drift.</li>
+        <li>Grab the cargo at the <span class="c">cyan</span> marker, deliver it to the <span class="y">yellow</span> one before the timer runs out.</li>
+        <li>Risky cargo brings police <b>heat</b> (★). Break away from cruisers to cool down, or duck into a <span class="g">Paint &amp; Spray</span>.</li>
+        <li>Stop next to a cruiser for too long and you're <b>busted</b>: you lose 30% of your cash. Three busts ends the night.</li>
+        <li>Drifts and near misses pay style cash. The night ends at 04:00 — make the front page.</li>
+      </ul>
+    </details>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section id="pause" class="screen hidden"><div class="panel"><h2>Paused</h2><div class="row"><button id="btn-resume" class="primary">Resume</button><button id="btn-quit">Quit night</button></div></div></section>
+
+<section id="end" class="screen hidden">
+  <div class="paper">
+    <div class="masthead">THE PORT SOLANA <b>MORNING TIDE</b></div>
+    <div class="dateline" id="paper-date"></div>
+    <h2 id="paper-headline"></h2>
+    <p id="paper-sub"></p>
+    <blockquote id="paper-quote"></blockquote>
+    <div id="paper-ai" class="paper-ai"></div>
+    <div class="stats" id="paper-stats"></div>
+    <div class="row"><button id="btn-again" class="primary">One more night ▶</button><button id="btn-share">Copy city link</button><button id="btn-menu">Menu</button></div>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
